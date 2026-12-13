@@ -1,1 +1,178 @@
-/* Dandy Brewing Company - styles */
+/* ==========================================================================
+   Dandy Brewing Company - styles
+   Clean, casual, quirky. Mobile first.
+   ========================================================================== */
+
+/* ---------- Variables ---------- */
+:root {
+  /* Colours */
+  --color-cream: #f6f0e4;
+  --color-paper: #fffaf1;
+  --color-ink: #1f2433;
+  --color-ink-soft: #4a4f5e;
+  --color-mustard: #e0a82e;
+  --color-mustard-dark: #b9861a;
+  --color-cherry: #a8323a;
+  --color-line: #ded3bd;
+
+  /* Seasonal accents */
+  --color-fall: #b5562a;
+  --color-winter: #3c5a7a;
+  --color-spring: #4f8a5b;
+  --color-summer: #d39a1c;
+
+  /* Type */
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-body: "Work Sans", "Helvetica Neue", Arial, sans-serif;
+
+  /* Spacing */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 2rem;
+  --space-xl: 4rem;
+
+  /* Layout */
+  --content-width: 70rem;
+  --header-height: 4rem;
+  --radius: 0.5rem;
+  --shadow: 0 0.25rem 1rem rgba(31, 36, 51, 0.08);
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-ink);
+  background-color: var(--color-cream);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  line-height: 1.2;
+  margin: 0 0 var(--space-md);
+}
+
+h2 {
+  font-size: clamp(2rem, 5vw, 3rem);
+}
+
+h3 {
+  font-size: 1.5rem;
+}
+
+h4 {
+  font-size: 1.25rem;
+}
+
+p {
+  margin: 0 0 var(--space-md);
+}
+
+a {
+  color: var(--color-cherry);
+  text-decoration-thickness: 0.1em;
+  text-underline-offset: 0.15em;
+}
+
+a:hover {
+  color: var(--color-ink);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--color-mustard);
+  outline-offset: 3px;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+}
+
+/* ---------- Sections ---------- */
+.section {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-md);
+  scroll-margin-top: var(--header-height);
+}
+
+.section > h2 {
+  position: relative;
+  padding-bottom: var(--space-sm);
+}
+
+/* A small moustache-like flourish under each section title */
+.section > h2::after {
+  content: "";
+  display: block;
+  width: 4rem;
+  height: 0.35rem;
+  margin-top: var(--space-sm);
+  border-radius: 1rem;
+  background-color: var(--color-mustard);
+}
+
+.section__lead {
+  font-size: 1.15rem;
+  color: var(--color-ink-soft);
+  max-width: 45rem;
+}
+
+.note {
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--color-ink-soft);
+}
+
+/* ---------- Buttons ---------- */
+.button {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border: 2px solid var(--color-mustard);
+  border-radius: 2rem;
+  background-color: var(--color-mustard);
+  color: var(--color-ink);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s, transform 0.2s;
+}
+
+.button:hover {
+  background-color: var(--color-mustard-dark);
+  border-color: var(--color-mustard-dark);
+  color: var(--color-ink);
+  transform: rotate(-2deg);
+}
+
+.button--ghost {
+  background-color: transparent;
+  color: var(--color-paper);
+}
+
+.button--ghost:hover {
+  background-color: var(--color-paper);
+  border-color: var(--color-paper);
+}
