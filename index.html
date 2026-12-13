@@ -28,10 +28,85 @@
     <section class="hero" aria-labelledby="hero-title">
       <h1 id="hero-title">Dandy Brewing Company</h1>
       <p class="hero__tagline">Brewing small batches of exciting styles.</p>
+      <p class="hero__intro">Calgary's original small brewery. Although it has grown a little, it's still small at heart. We produce inspired ales, with lots of care, in small batches.</p>
+      <div class="hero__actions">
+        <a class="button" href="#find">Find our beer</a>
+        <a class="button button--ghost" href="#beers">See the line up</a>
+      </div>
     </section>
 
     <section id="beers" class="section" aria-labelledby="beers-title">
       <h2 id="beers-title">Beers</h2>
+
+      <div class="tabs" role="tablist" aria-label="Beer collections">
+        <button class="tabs__tab" type="button" role="tab" id="tab-lineup" aria-controls="panel-lineup" aria-selected="true">The Line Up</button>
+        <button class="tabs__tab" type="button" role="tab" id="tab-seasonal" aria-controls="panel-seasonal" aria-selected="false">Seasonal Releases</button>
+      </div>
+
+      <div class="tabs__panel" id="panel-lineup" role="tabpanel" aria-labelledby="tab-lineup">
+        <h3>The Dandy Line Up</h3>
+        <p class="section__lead">The full Dandy line up of beers. Made in small batches, available province-wide.</p>
+
+        <div class="beer-grid">
+          <article class="beer-card">
+            <h4 class="beer-card__name">Dandy in the Underworld</h4>
+            <p class="beer-card__meta"><span class="beer-card__style">Oyster Stout</span> <span class="beer-card__abv">5.5% ABV</span></p>
+            <p>The main Dandy. This beer is our most popular offering and available everywhere, all the time. A light body with notes of coffee, chocolate, and light roast, this traditional Oyster Stout is sure to be a favourite.</p>
+            <p class="beer-card__pairing">Pairs well with oysters, fish, and other salty snacks!</p>
+          </article>
+
+          <article class="beer-card">
+            <h4 class="beer-card__name">Une Vieille Maitresse</h4>
+            <p class="beer-card__meta"><span class="beer-card__style">Farmhouse Ale</span> <span class="beer-card__abv">4.5% ABV</span></p>
+            <p>This farmhouse ale is available year round in the bottle and draught. A table strength beer brewed with rye and French saison yeast. It is light, refreshing, with a touch of spice and saison character. Brewed once as a limited edition, we can't seem to shake this old mistress.</p>
+          </article>
+
+          <article class="beer-card">
+            <h4 class="beer-card__name">The Dandy Wild Sour Ale</h4>
+            <p class="beer-card__meta"><span class="beer-card__style">Wild Sour Ale</span> <span class="beer-card__abv">7.3% ABV</span></p>
+            <p>A bold, malty sour ale soured with lactobacillus and fermented with a wild yeast strain. An upfront sourness is balanced with wild yeast character for a rich sour experience.</p>
+          </article>
+
+          <article class="beer-card">
+            <h4 class="beer-card__name">The Golden Brown Dandy</h4>
+            <p class="beer-card__meta"><span class="beer-card__style">English Pale Ale</span> <span class="beer-card__abv">6% ABV</span></p>
+            <p>Our English Pale Ale. This beer is a low-carbonation ode to real ale. A smooth malt body is balanced with a highly intensive hops schedule to bring forward a great tasting beer to reward all ale lovers! Available only in bottles and casks.</p>
+            <p class="beer-card__pairing">Pairs well with meats, rich sauces and hard, aged cheeses.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="tabs__panel" id="panel-seasonal" role="tabpanel" aria-labelledby="tab-seasonal">
+        <h3>Seasonal Releases</h3>
+        <p class="section__lead">Four exciting beers a year with wide release. Look for them when the weather begins to turn.</p>
+
+        <div class="beer-grid">
+          <article class="beer-card beer-card--fall" data-season="fall">
+            <h4 class="beer-card__name">Baltus van Tassel</h4>
+            <p class="beer-card__meta"><span class="beer-card__style">Cherry Sour</span> <span class="beer-card__abv">7% ABV</span> <span class="beer-card__season">Fall</span></p>
+            <p>An American Style Cherry Sour. A rich American Brown sour brewed with sweet and tart cherries for the perfect accompaniment to shorter days and colder weather.</p>
+          </article>
+
+          <article class="beer-card beer-card--winter" data-season="winter">
+            <h4 class="beer-card__name">In the Bleak Midwinter</h4>
+            <p class="beer-card__meta"><span class="beer-card__style">Black IPA</span> <span class="beer-card__abv">6.5% ABV</span> <span class="beer-card__season">Winter</span></p>
+            <p>A fruity Black IPA. With only a kiss of roast, this black IPA is fresh and juicy but dark as the coldest days of winter. Citra and Mosaic are late hop additions to avoid the bitterness and focus on aroma.</p>
+          </article>
+
+          <article class="beer-card beer-card--spring" data-season="spring">
+            <h4 class="beer-card__name">The Jungle Bird</h4>
+            <p class="beer-card__meta"><span class="beer-card__style">Tropical Dark Sour</span> <span class="beer-card__abv">5% ABV</span> <span class="beer-card__season">Spring</span></p>
+            <p>An homage to the classic Tiki cocktail. This beer has notes of demerara sugar, bitter lime, and tropical pineapple coming together for a refreshing sour that is like no other.</p>
+          </article>
+
+          <article class="beer-card beer-card--summer" data-season="summer">
+            <h4 class="beer-card__name">Bright Young Things</h4>
+            <p class="beer-card__meta"><span class="beer-card__style">Hopped Wheat Ale</span> <span class="beer-card__abv">5.5% ABV</span> <span class="beer-card__season">Summer</span></p>
+            <p>English Summer Ale. A style developed during a late 70's heat wave in England, this beer is designed to refresh in the hot summer sun. Dry, with a touch of wheat and toasted Victory malt, it is balanced with a touch of bitterness and a sweet citrus aroma.</p>
+            <p class="beer-card__pairing">Patios, BBQs, and friends all pair perfectly with this beer!</p>
+          </article>
+        </div>
+      </div>
     </section>
 
     <section id="find" class="section" aria-labelledby="find-title">
