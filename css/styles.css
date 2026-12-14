@@ -723,3 +723,37 @@ body.is-locked {
   cursor: not-allowed;
   transform: none;
 }
+
+/* ---------- Seasonal highlight ---------- */
+.beer-card--current {
+  outline: 3px solid var(--color-mustard);
+  outline-offset: 4px;
+}
+
+.beer-card__badge {
+  position: absolute;
+  top: -0.9rem;
+  right: var(--space-md);
+  margin: 0;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: 1rem;
+  background-color: var(--color-cherry);
+  color: var(--color-paper);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transform: rotate(3deg);
+}
+
+/* Small dot on the Seasonal tab when a seasonal is pouring */
+.tabs__tab--has-new::after {
+  content: "";
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-left: var(--space-xs);
+  border-radius: 50%;
+  background-color: var(--color-cherry);
+  vertical-align: super;
+}

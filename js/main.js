@@ -112,3 +112,74 @@ function initAgeGate() {
 }
 
 initAgeGate();
+
+/* ---------- Beer tabs and seasonal highlight ---------- */
+
+// Month numbers are 0 (January) to 11 (December).
+function getSeason(monthIndex) {
+  if (monthIndex === 11 || monthIndex <= 1) return "winter";
+  if (monthIndex <= 4) return "spring";
+  if (monthIndex <= 7) return "summer";
+  return "fall";
+}
+
+function initBeerTabs() {
+  const tabs = Array.from(document.querySelectorAll(".tabs__tab"));
+  if (tabs.length === 0) return;
+
+  function selectTab(selectedTab) {
+    tabs.forEach(function (tab) {
+      const isSelected = tab === selectedTab;
+      const panel = document.getElementById(tab.getAttribute("aria-controls"));
+      tab.setAttribute("aria-selected", String(isSelected));
+      tab.tabIndex = isSelected ? 0 : -1;
+      panel.hidden = !isSelected;
+    });
+  }
+
+  tabs.forEach(function (tab, index) {
+    tab.addEventListener("click", function () {
+      selectTab(tab);
+    });
+
+    // Left and right arrow keys move between tabs, as screen reader users expect.
+    tab.addEventListener("keydown", function (event) {
+      let nextIndex = null;
+      if (event.key === "ArrowRight") nextIndex = (index + 1) % tabs.length;
+      if (event.key === "ArrowLeft") nextIndex = (index - 1 + tabs.length) % tabs.length;
+      if (nextIndex !== null) {
+        event.preventDefault();
+        selectTab(tabs[nextIndex]);
+        tabs[nextIndex].focus();
+      }
+    });
+  });
+
+  selectTab(tabs.find(function (tab) {
+    return tab.getAttribute("aria-selected") === "true";
+  }) || tabs[0]);
+}
+
+function highlightSeasonalBeer() {
+  const season = getSeason(new Date().getMonth());
+  const card = document.querySelector('.beer-card[data-season="' + season + '"]');
+  if (!card) return;
+
+  card.classList.add("beer-card--current");
+
+  const badge = document.createElement("p");
+  badge.className = "beer-card__badge";
+  badge.textContent = "In season now";
+  card.prepend(badge);
+
+  // Point people to the current seasonal from the tab label too.
+  const seasonalTab = document.getElementById("tab-seasonal");
+  if (seasonalTab) {
+    const name = card.querySelector(".beer-card__name").textContent;
+    seasonalTab.title = "Now pouring: " + name;
+    seasonalTab.classList.add("tabs__tab--has-new");
+  }
+}
+
+initBeerTabs();
+highlightSeasonalBeer();
