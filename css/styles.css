@@ -969,3 +969,56 @@ body.is-locked {
   font-weight: 400;
   color: var(--color-ink-soft);
 }
+
+/* ---------- Photos ---------- */
+.hero {
+  background-image:
+    linear-gradient(rgba(31, 36, 51, 0.72), rgba(31, 36, 51, 0.85)),
+    url("../images/hero-exterior.webp");
+  background-size: cover;
+  background-position: center 35%;
+}
+
+.photo {
+  margin: 0 0 var(--space-lg);
+}
+
+.photo img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.photo figcaption {
+  margin-top: var(--space-sm);
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--color-ink-soft);
+}
+
+.photo--wide img {
+  max-height: 28rem;
+  object-fit: cover;
+}
+
+.photo-row {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.photo-row .photo img {
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.story__side .photo img {
+  max-height: 32rem;
+  object-fit: cover;
+}
+
+@media (min-width: 48em) {
+  .photo-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
