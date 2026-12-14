@@ -37,5 +37,5 @@ images/
 
 ## Links
 
-- Live site: _GitHub Pages URL goes here_
-- Repository: _GitHub URL goes here_
+- Live site: https://kasparwe.github.io/DESN3203-01-final-project/
+- Repository: https://github.com/KasparWe/DESN3203-01-final-project
