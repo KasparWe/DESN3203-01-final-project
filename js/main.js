@@ -183,3 +183,78 @@ function highlightSeasonalBeer() {
 
 initBeerTabs();
 highlightSeasonalBeer();
+
+/* ---------- Find Our Beer filter ---------- */
+
+// Checks whether a location's area matches the chosen area filter.
+function areaMatches(itemArea, chosenArea) {
+  if (chosenArea === "all") return true;
+  if (chosenArea === "calgary") return itemArea !== "outside";
+  return itemArea === chosenArea;
+}
+
+function initLocationFilter() {
+  const finder = document.getElementById("finder");
+  const count = document.getElementById("location-count");
+  const buttons = Array.from(document.querySelectorAll("[data-filter]"));
+  const groups = Array.from(document.querySelectorAll(".locations__group"));
+  const items = Array.from(document.querySelectorAll(".locations__list li"));
+  if (!finder || items.length === 0) return;
+
+  // The filter controls only make sense with JavaScript, so they start hidden.
+  finder.hidden = false;
+
+  const chosen = { type: "all", area: "all" };
+
+  function updateButtons() {
+    buttons.forEach(function (button) {
+      const isActive = chosen[button.dataset.filter] === button.dataset.value;
+      button.setAttribute("aria-pressed", String(isActive));
+    });
+  }
+
+  function applyFilter() {
+    let visibleCount = 0;
+
+    items.forEach(function (item) {
+      const type = item.closest(".locations__group").dataset.type;
+      const typeOk = chosen.type === "all" || chosen.type === type;
+      const areaOk = areaMatches(item.dataset.area, chosen.area);
+      item.hidden = !(typeOk && areaOk);
+      if (!item.hidden) visibleCount += 1;
+    });
+
+    // Hide any list (and its quadrant heading) or group left with nothing in it.
+    document.querySelectorAll(".locations__list").forEach(function (list) {
+      const hasVisible = list.querySelector("li:not([hidden])") !== null;
+      list.hidden = !hasVisible;
+      const heading = list.previousElementSibling;
+      if (heading && heading.tagName === "H4") heading.hidden = !hasVisible;
+    });
+
+    groups.forEach(function (group) {
+      group.hidden = group.querySelector("li:not([hidden])") === null;
+    });
+
+    if (visibleCount === 0) {
+      count.textContent = "No spots match that combination. Try \"Bottles to take home\" for the city quadrants, or check liquorconnect.com.";
+    } else if (visibleCount === items.length) {
+      count.textContent = "Showing all " + visibleCount + " places pouring and selling Dandy.";
+    } else {
+      count.textContent = "Showing " + visibleCount + " of " + items.length + " places.";
+    }
+  }
+
+  buttons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      chosen[button.dataset.filter] = button.dataset.value;
+      updateButtons();
+      applyFilter();
+    });
+  });
+
+  updateButtons();
+  applyFilter();
+}
+
+initLocationFilter();

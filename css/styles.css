@@ -757,3 +757,126 @@ body.is-locked {
   background-color: var(--color-cherry);
   vertical-align: super;
 }
+
+/* ---------- Find Our Beer filter ---------- */
+.finder {
+  display: grid;
+  gap: var(--space-lg);
+  margin-bottom: var(--space-lg);
+  padding: var(--space-lg);
+  border-radius: var(--radius);
+  background-color: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.finder[hidden],
+.locations [hidden] {
+  display: none;
+}
+
+.filter__label {
+  margin-bottom: var(--space-sm);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--color-mustard);
+}
+
+.filter__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.chip {
+  padding: var(--space-xs) var(--space-md);
+  border: 2px solid var(--color-paper);
+  border-radius: 2rem;
+  background: none;
+  color: var(--color-paper);
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.chip:hover {
+  border-color: var(--color-mustard);
+  color: var(--color-mustard);
+}
+
+.chip[aria-pressed="true"] {
+  border-color: var(--color-mustard);
+  background-color: var(--color-mustard);
+  color: var(--color-ink);
+}
+
+/* A playful 2 x 2 city map: the gaps are Calgary's quadrant lines */
+.quadrant-map {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  max-width: 20rem;
+  margin-top: var(--space-md);
+  padding: 4px;
+  border-radius: var(--radius);
+  background-color: var(--color-mustard);
+}
+
+.quadrant-map__area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: 5.5rem;
+  border: 0;
+  background-color: #2c3245;
+  color: var(--color-paper);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.quadrant-map__area:nth-child(1) { border-top-left-radius: 0.3rem; }
+.quadrant-map__area:nth-child(2) { border-top-right-radius: 0.3rem; }
+.quadrant-map__area:nth-child(3) { border-bottom-left-radius: 0.3rem; }
+.quadrant-map__area:nth-child(4) { border-bottom-right-radius: 0.3rem; }
+
+.quadrant-map__area:hover {
+  background-color: #3a4159;
+}
+
+.quadrant-map__area[aria-pressed="true"] {
+  background-color: var(--color-cherry);
+}
+
+.quadrant-map__pin {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  color: var(--color-mustard);
+}
+
+.quadrant-map__area[aria-pressed="true"] .quadrant-map__pin {
+  color: var(--color-paper);
+}
+
+.filter__hint {
+  margin: var(--space-sm) 0 0;
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+
+.finder__count {
+  margin: 0;
+  font-weight: 600;
+}
+
+@media (min-width: 48em) {
+  .finder {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .finder__count {
+    grid-column: 1 / -1;
+  }
+}

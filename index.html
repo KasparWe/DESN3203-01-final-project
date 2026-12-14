@@ -135,6 +135,37 @@
       <h2 id="find-title">Find Our Beer</h2>
       <p class="section__lead">Looking to pick up a bottle or pint? Here are the Calgary establishments carrying Dandy beers. Check out <a href="https://www.liquorconnect.com" target="_blank" rel="noopener">liquorconnect.com</a> to find all retail accounts carrying our beers across the province.</p>
 
+      <div class="finder" id="finder" hidden>
+        <div class="filter" role="group" aria-labelledby="filter-type-label">
+          <p class="filter__label" id="filter-type-label">I'm looking for</p>
+          <div class="filter__options">
+            <button class="chip" type="button" data-filter="type" data-value="all" aria-pressed="true">Everything</button>
+            <button class="chip" type="button" data-filter="type" data-value="tap" aria-pressed="false">A pint on tap</button>
+            <button class="chip" type="button" data-filter="type" data-value="store" aria-pressed="false">Bottles to take home</button>
+            <button class="chip" type="button" data-filter="type" data-value="bottles" aria-pressed="false">Restaurants &amp; bars</button>
+          </div>
+        </div>
+
+        <div class="filter" role="group" aria-labelledby="filter-area-label">
+          <p class="filter__label" id="filter-area-label">Where</p>
+          <div class="filter__options">
+            <button class="chip" type="button" data-filter="area" data-value="all" aria-pressed="true">Anywhere</button>
+            <button class="chip" type="button" data-filter="area" data-value="calgary" aria-pressed="false">All of Calgary</button>
+            <button class="chip" type="button" data-filter="area" data-value="outside" aria-pressed="false">Outside Calgary</button>
+          </div>
+
+          <div class="quadrant-map">
+            <button class="quadrant-map__area" type="button" data-filter="area" data-value="nw" aria-pressed="false">NW</button>
+            <button class="quadrant-map__area" type="button" data-filter="area" data-value="ne" aria-pressed="false">NE</button>
+            <button class="quadrant-map__area" type="button" data-filter="area" data-value="sw" aria-pressed="false">SW</button>
+            <button class="quadrant-map__area" type="button" data-filter="area" data-value="se" aria-pressed="false">SE <span class="quadrant-map__pin">&#9733; Our Tasting Room</span></button>
+          </div>
+          <p class="filter__hint">Tap a quadrant of the city map. Quadrants are listed for stores.</p>
+        </div>
+
+        <p class="finder__count" id="location-count" aria-live="polite"></p>
+      </div>
+
       <div class="locations">
         <div class="locations__group" data-type="tap">
           <h3>On Tap</h3>
