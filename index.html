@@ -12,6 +12,21 @@
 </head>
 <body>
 
+  <dialog class="age-gate" id="age-gate" aria-labelledby="age-gate-title" aria-describedby="age-gate-desc">
+    <form class="age-gate__form" id="age-gate-form" novalidate>
+      <p class="age-gate__logo">Dandy Brewing Co.</p>
+      <h2 id="age-gate-title">Pardon me, how old are you?</h2>
+      <p id="age-gate-desc">You must be 18 or older to visit this site. Please enter your date of birth.</p>
+
+      <label class="age-gate__label" for="birthdate">Date of birth</label>
+      <input class="age-gate__input" type="date" id="birthdate" name="birthdate" required>
+
+      <p class="age-gate__message" id="age-gate-message" role="alert"></p>
+
+      <button class="button" type="submit" id="age-gate-submit">Enter</button>
+    </form>
+  </dialog>
+
   <header class="site-header">
     <a class="site-header__logo" href="#top">Dandy Brewing Co.</a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">

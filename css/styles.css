@@ -659,3 +659,67 @@ ol {
     grid-row: span 2;
   }
 }
+
+/* ---------- Age verification ---------- */
+body.is-locked {
+  overflow: hidden;
+}
+
+.age-gate {
+  width: min(28rem, calc(100% - 2rem));
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.4);
+}
+
+.age-gate::backdrop {
+  background-color: rgba(31, 36, 51, 0.92);
+}
+
+.age-gate__form {
+  padding: var(--space-lg);
+  text-align: center;
+  border-top: 8px solid var(--color-mustard);
+}
+
+.age-gate__logo {
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--color-cherry);
+}
+
+.age-gate__label {
+  display: block;
+  margin-bottom: var(--space-xs);
+  font-weight: 600;
+}
+
+.age-gate__input {
+  width: 100%;
+  max-width: 14rem;
+  padding: var(--space-sm);
+  border: 2px solid var(--color-line);
+  border-radius: var(--radius);
+  font: inherit;
+}
+
+.age-gate__input:focus {
+  outline: none;
+  border-color: var(--color-mustard);
+}
+
+.age-gate__message {
+  min-height: 1.6em;
+  margin: var(--space-sm) 0;
+  font-weight: 600;
+  color: var(--color-cherry);
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
