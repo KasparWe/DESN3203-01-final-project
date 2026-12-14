@@ -880,3 +880,47 @@ body.is-locked {
     grid-column: 1 / -1;
   }
 }
+
+/* ---------- Open now status ---------- */
+.open-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-xs) var(--space-md);
+  border-radius: 2rem;
+  font-weight: 600;
+}
+
+.open-status:empty {
+  display: none;
+}
+
+.open-status::before {
+  content: "";
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+.open-status--open {
+  background-color: #e3efe5;
+  color: #2f6b3b;
+}
+
+.open-status--closed {
+  background-color: #f6e1e2;
+  color: var(--color-cherry);
+}
+
+.hours__today th,
+.hours__today td {
+  background-color: var(--color-paper);
+  font-weight: 600;
+}
+
+.hours__today th::after {
+  content: " (today)";
+  font-weight: 400;
+  color: var(--color-ink-soft);
+}

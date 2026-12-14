@@ -258,3 +258,104 @@ function initLocationFilter() {
 }
 
 initLocationFilter();
+
+/* ---------- Open now status ---------- */
+const BREWERY_TIME_ZONE = "America/Edmonton"; // Calgary time, whatever the visitor's clock says
+
+// "11:30" -> 690 minutes after midnight
+function toMinutes(time) {
+  const parts = time.split(":").map(Number);
+  return parts[0] * 60 + parts[1];
+}
+
+// 690 -> "11:30 am", 1320 -> "10 pm", 1440 -> "midnight"
+function formatTime(minutes) {
+  if (minutes === 0 || minutes === 1440) return "midnight";
+  const hours24 = Math.floor(minutes / 60);
+  const mins = minutes % 60;
+  const suffix = hours24 < 12 ? "am" : "pm";
+  const hours12 = hours24 % 12 === 0 ? 12 : hours24 % 12;
+  return hours12 + (mins ? ":" + String(mins).padStart(2, "0") : "") + " " + suffix;
+}
+
+// The current day (0 = Sunday) and minutes after midnight in Calgary.
+function getBreweryNow() {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: BREWERY_TIME_ZONE,
+    weekday: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23"
+  }).formatToParts(new Date());
+
+  const lookup = {};
+  parts.forEach(function (part) {
+    lookup[part.type] = part.value;
+  });
+
+  const days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  return {
+    day: days.indexOf(lookup.weekday),
+    minutes: Number(lookup.hour) * 60 + Number(lookup.minute)
+  };
+}
+
+// hours: array indexed by day, each { name, open, close } in minutes, or null when closed.
+function getOpenStatus(hours, day, minutes) {
+  const today = hours[day];
+
+  if (today && minutes >= today.open && minutes < today.close) {
+    return { isOpen: true, text: "Open now until " + formatTime(today.close) };
+  }
+
+  if (today && minutes < today.open) {
+    return { isOpen: false, text: "Closed now. Opens today at " + formatTime(today.open) };
+  }
+
+  for (let offset = 1; offset <= 7; offset += 1) {
+    const next = hours[(day + offset) % 7];
+    if (next) {
+      const when = offset === 1 ? "tomorrow" : next.name;
+      return { isOpen: false, text: "Closed now. Opens " + when + " at " + formatTime(next.open) };
+    }
+  }
+
+  return { isOpen: false, text: "Closed now." };
+}
+
+function initOpenStatus() {
+  const status = document.getElementById("open-status");
+  const rows = Array.from(document.querySelectorAll(".hours tr[data-day]"));
+  if (!status || rows.length === 0) return;
+
+  // Read the hours straight from the table, so they only need updating in one place.
+  const hours = [];
+  rows.forEach(function (row) {
+    const day = Number(row.dataset.day);
+    hours[day] = row.dataset.open
+      ? {
+          name: row.querySelector("th").textContent,
+          open: toMinutes(row.dataset.open),
+          close: toMinutes(row.dataset.close)
+        }
+      : null;
+  });
+
+  function update() {
+    const now = getBreweryNow();
+    const result = getOpenStatus(hours, now.day, now.minutes);
+
+    status.textContent = result.text;
+    status.classList.toggle("open-status--open", result.isOpen);
+    status.classList.toggle("open-status--closed", !result.isOpen);
+
+    rows.forEach(function (row) {
+      row.classList.toggle("hours__today", Number(row.dataset.day) === now.day);
+    });
+  }
+
+  update();
+  setInterval(update, 60000); // keep it right if the page stays open
+}
+
+initOpenStatus();
